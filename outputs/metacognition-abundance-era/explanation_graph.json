@@ -1,0 +1,969 @@
+{
+  "topic": "metacognition-abundance-era",
+  "winner_id": "c7",
+  "nodes": [
+    {
+      "id": "problem",
+      "type": "problem",
+      "label": "“Metacognition” is sold as thinking-about-thinking: awareness, reflection, mindfulness, study skill, personality trait. Those labels swap without changing the advice, so they do not say *how* the same kind of thing could exist in a quantum error-correcting code, an immune inspection loop, a student choosing reread vs self-test, a person pursuing a goal, and an agent stack that “reflects” with the ",
+      "meta": {}
+    },
+    {
+      "id": "c1",
+      "type": "conjecture",
+      "label": "Folk / Flavell: monitoring plus control",
+      "meta": {
+        "n": 1,
+        "score_5": 3,
+        "htv": "FAIL",
+        "mechanism": "PASS",
+        "breaks": 0,
+        "still": 5,
+        "is_winner": false
+      }
+    },
+    {
+      "id": "m1",
+      "type": "mechanism",
+      "label": "object-level performs the task → monitoring sends object-state to a meta-level model → meta-level compares that model to goals → control allocates time, switches strategy, stops, or persists.",
+      "meta": {
+        "n": 1
+      }
+    },
+    {
+      "id": "p1",
+      "type": "prediction",
+      "label": "If single-level systems (no meta-model, no object→meta monitoring) self-regulate learning, acting, and goals as well as two-level systems; or if monitoring never dissociates from object-level performance (no cases of knowing that you do not know, or of high confidence with low accuracy).",
+      "meta": {
+        "n": 1
+      }
+    },
+    {
+      "id": "sub1s0",
+      "type": "substitution",
+      "label": "Swap \"monitoring plus control\" for \"awareness\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "sub1s1",
+      "type": "substitution",
+      "label": "Swap \"awareness\" for \"reflection\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "sub1s2",
+      "type": "substitution",
+      "label": "Swap \"reflection\" for \"mindfulness\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "sub1s3",
+      "type": "substitution",
+      "label": "Swap \"metacognitive knowledge (person/task/strategy)\" for \"self-awareness\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "sub1s4",
+      "type": "substitution",
+      "label": "Swap \"two independent arrows\" for \"a feedback loop\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "c2",
+      "type": "conjecture",
+      "label": "More-generation: chain-of-thought, inner speech, same-process reflection",
+      "meta": {
+        "n": 2,
+        "score_5": 2,
+        "htv": "FAIL",
+        "mechanism": "PASS",
+        "breaks": 0,
+        "still": 4,
+        "is_winner": false
+      }
+    },
+    {
+      "id": "m2",
+      "type": "mechanism",
+      "label": "one-shot pass flattens a multi-step problem → serial intermediate tokens unpack subgoals → extra search (or a majority vote over paths) raises the chance of a correct object-level answer.",
+      "meta": {
+        "n": 2
+      }
+    },
+    {
+      "id": "p2",
+      "type": "prediction",
+      "label": "If intrinsic same-process reflection (no tools, no oracle, no holdout, no execution) does not improve — or worsens — reasoning relative to a single pass, the claim that more generation *is* metacognition is false.",
+      "meta": {
+        "n": 2
+      }
+    },
+    {
+      "id": "sub2s0",
+      "type": "substitution",
+      "label": "Swap \"chain-of-thought\" for \"inner speech\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "sub2s1",
+      "type": "substitution",
+      "label": "Swap \"inner speech\" for \"scratchpad / think it through\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "sub2s2",
+      "type": "substitution",
+      "label": "Swap \"more samples (self-consistency)\" for \"longer traces\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "sub2s3",
+      "type": "substitution",
+      "label": "Swap \"Let's think step by step\" for \"are you sure?\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "c3",
+      "type": "conjecture",
+      "label": "Trait, g, and executive function",
+      "meta": {
+        "n": 3,
+        "score_5": 2,
+        "htv": "FAIL",
+        "mechanism": "PASS",
+        "breaks": 0,
+        "still": 4,
+        "is_winner": false
+      }
+    },
+    {
+      "id": "m3",
+      "type": "mechanism",
+      "label": "low object-level competence → the system cannot represent the correct standard → it cannot detect its own errors → apparent “metacognitive deficit” is the same incompetence (Kruger & Dunning 1999 reading) plus limited prefrontal control.",
+      "meta": {
+        "n": 3
+      }
+    },
+    {
+      "id": "p3",
+      "type": "prediction",
+      "label": "If metacognitive measures predict learning after intelligence/EF are partialled out, or if type-2 accuracy dissociates from type-1 performance, reduction to *g*/EF is false.",
+      "meta": {
+        "n": 3
+      }
+    },
+    {
+      "id": "sub3s0",
+      "type": "substitution",
+      "label": "Swap \"g\" for \"working memory\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "sub3s1",
+      "type": "substitution",
+      "label": "Swap \"working memory\" for \"executive function (updating/shifting/inhibition)\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "sub3s2",
+      "type": "substitution",
+      "label": "Swap \"executive function\" for \"prefrontal / BA 10 tissue\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "sub3s3",
+      "type": "substitution",
+      "label": "Swap \"intelligence\" for \"capability / bigger model\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "c4",
+      "type": "conjecture",
+      "label": "Taught study skills and educational interventions",
+      "meta": {
+        "n": 4,
+        "score_5": 3,
+        "htv": "FAIL",
+        "mechanism": "PASS",
+        "breaks": 0,
+        "still": 4,
+        "is_winner": false
+      }
+    },
+    {
+      "id": "m4",
+      "type": "mechanism",
+      "label": "restudy produces easy, fluent performance → learners take fluency as learning → delayed retention is weak; retrieval (and spacing/interleaving) is a harder operation on memory → stronger later recall even when confidence is lower (Roediger & Karpicke 2006; Soderstrom & Bjork 2015).",
+      "meta": {
+        "n": 4
+      }
+    },
+    {
+      "id": "p4",
+      "type": "prediction",
+      "label": "If equated-time restudy matches retrieval on delayed retention and transfer, or if strategy instruction never beats controls on academic outcomes, the educational claim fails.",
+      "meta": {
+        "n": 4
+      }
+    },
+    {
+      "id": "sub4s0",
+      "type": "substitution",
+      "label": "Swap \"retrieval practice\" for \"spacing\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "sub4s1",
+      "type": "substitution",
+      "label": "Swap \"spacing\" for \"interleaving\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "sub4s2",
+      "type": "substitution",
+      "label": "Swap \"practice testing\" for \"planning-monitoring-evaluating checklists\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "sub4s3",
+      "type": "substitution",
+      "label": "Swap \"metacognition\" for \"use the memory techniques that work\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "c5",
+      "type": "conjecture",
+      "label": "Affective / somatic-marker: feelings as information",
+      "meta": {
+        "n": 5,
+        "score_5": 3,
+        "htv": "FAIL",
+        "mechanism": "PASS",
+        "breaks": 0,
+        "still": 4,
+        "is_winner": false
+      }
+    },
+    {
+      "id": "m5",
+      "type": "mechanism",
+      "label": "body-related or noetic signal (SCR, JOL, FOK, unease) is generated during choice or study → the signal is used as a datum (“how do I feel about this?”) → it biases stop/go before (or without) an explicit strategy → if the cue was trained on outcomes it helps; if the cue is mere processing fluency it misleads.",
+      "meta": {
+        "n": 5
+      }
+    },
+    {
+      "id": "p5",
+      "type": "prediction",
+      "label": "If stripping or misattributing the feeling (Schwarz & Clore discounting; IGT without anticipatory SCRs) never changes choice, or if a feeling that is only fluency predicts long-term retention as well as a feeling trained against delayed tests, the view fails.",
+      "meta": {
+        "n": 5
+      }
+    },
+    {
+      "id": "sub5s0",
+      "type": "substitution",
+      "label": "Swap \"somatic marker / SCR\" for \"feeling of knowing\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "sub5s1",
+      "type": "substitution",
+      "label": "Swap \"feeling of knowing\" for \"unease / it doesn't sit right\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "sub5s2",
+      "type": "substitution",
+      "label": "Swap \"unease\" for \"fluency\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "sub5s3",
+      "type": "substitution",
+      "label": "Swap \"insula / interoception\" for \"ventromedial prefrontal / amygdala\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "c6",
+      "type": "conjecture",
+      "label": "Confabulation / illusion: introspective reports are post-hoc",
+      "meta": {
+        "n": 6,
+        "score_5": 3,
+        "htv": "FAIL",
+        "mechanism": "PASS",
+        "breaks": 0,
+        "still": 4,
+        "is_winner": false
+      }
+    },
+    {
+      "id": "m6",
+      "type": "mechanism",
+      "label": "action or answer is produced → a verbal generator consults salient, plausible causes (a priori theories, visible cues, language) → a sincere report is emitted → the report can be accurate when the true cause *is* salient and plausible, and is confabulated otherwise (Nisbett & Wilson 1977; Johansson et al. 2005; Turpin et al. 2023).",
+      "meta": {
+        "n": 6
+      }
+    },
+    {
+      "id": "p6",
+      "type": "prediction",
+      "label": "If concurrent reports of heeded information (Ericsson & Simon conditions) are no more valid than retrospective causal stories, and if type-2 discrimination is at chance after controlling salient-plausible cues, the “sometimes a window” concession dies and the strong illusion view wins; conversely, i",
+      "meta": {
+        "n": 6
+      }
+    },
+    {
+      "id": "sub6s0",
+      "type": "substitution",
+      "label": "Swap \"post-hoc causal theory (Nisbett & Wilson)\" for \"cue inference (Koriat)\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "sub6s1",
+      "type": "substitution",
+      "label": "Swap \"cue inference\" for \"mindreading turned inward (Carruthers 2009)\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "sub6s2",
+      "type": "substitution",
+      "label": "Swap \"left-hemisphere interpreter (Gazzaniga)\" for \"language faculty generating a plausible story\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "sub6s3",
+      "type": "substitution",
+      "label": "Swap \"choice blindness\" for \"unfaithful CoT\" → still explains",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "id": "c7",
+      "type": "conjecture",
+      "label": "Error-channel independence: independently fallible syndrome, not a homunculus",
+      "meta": {
+        "n": 7,
+        "score_5": 5,
+        "htv": "PASS",
+        "mechanism": "PASS",
+        "breaks": 7,
+        "still": 0,
+        "is_winner": true,
+        "one_sentence": "Metacognition is inspection of a generated object on an error-channel whose failures are not forced to coincide with the generator's failures — an independently fallible syndrome the generator cannot rewrite.",
+        "novelty_not": [
+          "judgment is metacognition applied to outputs",
+          "generation-verification asymmetry / agent as contractor",
+          "hard-to-vary explanations"
+        ]
+      }
+    },
+    {
+      "id": "m7",
+      "type": "mechanism",
+      "label": "generator produces a fluent object → object can be wrong while looking finished → critic measures a syndrome/check on a different error-channel whose mistakes are independently-fallible (decorrelated from the generator's) → generator cannot rewrite the check → correction policy uses the check to stop, switch, or persist → if error-events were locked, the critic would rubber-stamp fluency and cheap generation would drown the system.",
+      "meta": {
+        "n": 7,
+        "mechanism_tokens": [
+          "generator",
+          "critic",
+          "syndrome",
+          "check",
+          "error-channel",
+          "independently-fallible",
+          "decorrelated"
+        ]
+      }
+    },
+    {
+      "id": "p7",
+      "type": "prediction",
+      "label": "If matched-cost intrinsic same-generator checks (no tools, holdout, execution, or decorrelated labels) equal independently-fallible syndromes on reasoning, memory, and goal-hitting, the claim is false.",
+      "meta": {
+        "n": 7
+      }
+    },
+    {
+      "id": "sub7b0",
+      "type": "substitution",
+      "label": "Swap \"decorrelated error-channel\" for \"more of the same generation (CoT, reread, are-you-sure)\" → breaks",
+      "meta": {
+        "breaks": true
+      }
+    },
+    {
+      "id": "sub7b1",
+      "type": "substitution",
+      "label": "Swap \"independently fallible syndrome\" for \"must be a different model, organism, or module\" → breaks",
+      "meta": {
+        "breaks": true
+      }
+    },
+    {
+      "id": "sub7b2",
+      "type": "substitution",
+      "label": "Swap \"generator cannot rewrite the check\" for \"ask the generator to grade itself in natural language\" → breaks",
+      "meta": {
+        "breaks": true
+      }
+    },
+    {
+      "id": "sub7b3",
+      "type": "substitution",
+      "label": "Swap \"different observable than the object's fluency\" for \"look harder at the object\" → breaks",
+      "meta": {
+        "breaks": true
+      }
+    },
+    {
+      "id": "sub7b4",
+      "type": "substitution",
+      "label": "Swap \"independently fallible\" for \"infallible evaluator\" → breaks",
+      "meta": {
+        "breaks": true
+      }
+    },
+    {
+      "id": "sub7b5",
+      "type": "substitution",
+      "label": "Swap \"policy uses the syndrome\" for \"monitoring that never stops, switches, or persists\" → breaks",
+      "meta": {
+        "breaks": true
+      }
+    },
+    {
+      "id": "sub7b6",
+      "type": "substitution",
+      "label": "Swap \"decorrelated error-channel\" for \"another agent of the same weights\" → breaks",
+      "meta": {
+        "breaks": true
+      }
+    },
+    {
+      "id": "s1",
+      "type": "strategy",
+      "label": "Closed-book syndrome vs reread",
+      "meta": {
+        "time_cost": "15 minutes",
+        "first_signal": "Within two weeks, at least three items that felt known after reread fail the closed-book check, and at least one miss is corrected by a source the generator did not emit.",
+        "this_week": true,
+        "body": "After a generator produces an object (notes, article, or model summary), close it and write the claim from memory. Open a source the generator did not just emit and mark the syndrome/check. That critic is independently-fallible and decorrelated from encoding fluency on a different error-channel; a reread is locked to the generator."
+      }
+    },
+    {
+      "id": "s2",
+      "type": "strategy",
+      "label": "Disagreement census on AI output",
+      "meta": {
+        "time_cost": "10 minutes",
+        "first_signal": "Within one week, a count of generator-critic disagreements. If the critic never disagrees, the error-channel is locked — change the check, do not add please-reflect.",
+        "this_week": true,
+        "body": "For each draft a generator emits, run one critic on a different error-channel: execute the code, click the citation, test a holdout, or compare to a file the model cannot rewrite. Log whether the independently-fallible syndrome disagreed. Decorrelated checks count; same-weights self-grading does not."
+      }
+    },
+    {
+      "id": "s3",
+      "type": "strategy",
+      "label": "World-state check on one goal",
+      "meta": {
+        "time_cost": "10 minutes",
+        "first_signal": "Within two weeks, at least one I-feel-on-track sentence that the world-state error-channel contradicts.",
+        "this_week": true,
+        "body": "Name one goal. Write the generator-planner fluency sentence. Record one world-state syndrome/check the planner did not write (calendar actuals, shipped artifact, metric, a person who can be wrong independently). If they conflict, the independently-fallible critic on that decorrelated error-channel wins until the plan updates."
+      }
+    },
+    {
+      "id": "s4",
+      "type": "strategy",
+      "label": "Place critic where generator cannot rewrite the check",
+      "meta": {
+        "time_cost": "20 minutes",
+        "first_signal": "Within two weeks, one caught failure that same-model reflection had rubber-stamped.",
+        "this_week": true,
+        "body": "In one agent loop, move the critic so the generator cannot rewrite the syndrome/check (unit test, schema validator, holdout, execution log, or a second model only if its errors are decorrelated). Independently-fallible error-channel placement is the design rule."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "src": "problem",
+      "dst": "c1",
+      "type": "criticizes",
+      "meta": {}
+    },
+    {
+      "src": "c1",
+      "dst": "m1",
+      "type": "derives",
+      "meta": {}
+    },
+    {
+      "src": "c1",
+      "dst": "p1",
+      "type": "predicts",
+      "meta": {}
+    },
+    {
+      "src": "c1",
+      "dst": "sub1s0",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "c1",
+      "dst": "sub1s1",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "c1",
+      "dst": "sub1s2",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "c1",
+      "dst": "sub1s3",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "c1",
+      "dst": "sub1s4",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "problem",
+      "dst": "c2",
+      "type": "criticizes",
+      "meta": {}
+    },
+    {
+      "src": "c2",
+      "dst": "m2",
+      "type": "derives",
+      "meta": {}
+    },
+    {
+      "src": "c2",
+      "dst": "p2",
+      "type": "predicts",
+      "meta": {}
+    },
+    {
+      "src": "c2",
+      "dst": "sub2s0",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "c2",
+      "dst": "sub2s1",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "c2",
+      "dst": "sub2s2",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "c2",
+      "dst": "sub2s3",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "problem",
+      "dst": "c3",
+      "type": "criticizes",
+      "meta": {}
+    },
+    {
+      "src": "c3",
+      "dst": "m3",
+      "type": "derives",
+      "meta": {}
+    },
+    {
+      "src": "c3",
+      "dst": "p3",
+      "type": "predicts",
+      "meta": {}
+    },
+    {
+      "src": "c3",
+      "dst": "sub3s0",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "c3",
+      "dst": "sub3s1",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "c3",
+      "dst": "sub3s2",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "c3",
+      "dst": "sub3s3",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "problem",
+      "dst": "c4",
+      "type": "criticizes",
+      "meta": {}
+    },
+    {
+      "src": "c4",
+      "dst": "m4",
+      "type": "derives",
+      "meta": {}
+    },
+    {
+      "src": "c4",
+      "dst": "p4",
+      "type": "predicts",
+      "meta": {}
+    },
+    {
+      "src": "c4",
+      "dst": "sub4s0",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "c4",
+      "dst": "sub4s1",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "c4",
+      "dst": "sub4s2",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "c4",
+      "dst": "sub4s3",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "problem",
+      "dst": "c5",
+      "type": "criticizes",
+      "meta": {}
+    },
+    {
+      "src": "c5",
+      "dst": "m5",
+      "type": "derives",
+      "meta": {}
+    },
+    {
+      "src": "c5",
+      "dst": "p5",
+      "type": "predicts",
+      "meta": {}
+    },
+    {
+      "src": "c5",
+      "dst": "sub5s0",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "c5",
+      "dst": "sub5s1",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "c5",
+      "dst": "sub5s2",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "c5",
+      "dst": "sub5s3",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "problem",
+      "dst": "c6",
+      "type": "criticizes",
+      "meta": {}
+    },
+    {
+      "src": "c6",
+      "dst": "m6",
+      "type": "derives",
+      "meta": {}
+    },
+    {
+      "src": "c6",
+      "dst": "p6",
+      "type": "predicts",
+      "meta": {}
+    },
+    {
+      "src": "c6",
+      "dst": "sub6s0",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "c6",
+      "dst": "sub6s1",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "c6",
+      "dst": "sub6s2",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "c6",
+      "dst": "sub6s3",
+      "type": "varies",
+      "meta": {
+        "breaks": false
+      }
+    },
+    {
+      "src": "problem",
+      "dst": "c7",
+      "type": "criticizes",
+      "meta": {}
+    },
+    {
+      "src": "c7",
+      "dst": "m7",
+      "type": "derives",
+      "meta": {}
+    },
+    {
+      "src": "c7",
+      "dst": "p7",
+      "type": "predicts",
+      "meta": {}
+    },
+    {
+      "src": "c7",
+      "dst": "sub7b0",
+      "type": "varies",
+      "meta": {
+        "breaks": true
+      }
+    },
+    {
+      "src": "c7",
+      "dst": "sub7b1",
+      "type": "varies",
+      "meta": {
+        "breaks": true
+      }
+    },
+    {
+      "src": "c7",
+      "dst": "sub7b2",
+      "type": "varies",
+      "meta": {
+        "breaks": true
+      }
+    },
+    {
+      "src": "c7",
+      "dst": "sub7b3",
+      "type": "varies",
+      "meta": {
+        "breaks": true
+      }
+    },
+    {
+      "src": "c7",
+      "dst": "sub7b4",
+      "type": "varies",
+      "meta": {
+        "breaks": true
+      }
+    },
+    {
+      "src": "c7",
+      "dst": "sub7b5",
+      "type": "varies",
+      "meta": {
+        "breaks": true
+      }
+    },
+    {
+      "src": "c7",
+      "dst": "sub7b6",
+      "type": "varies",
+      "meta": {
+        "breaks": true
+      }
+    },
+    {
+      "src": "c7",
+      "dst": "s1",
+      "type": "implements",
+      "meta": {}
+    },
+    {
+      "src": "m7",
+      "dst": "s1",
+      "type": "derives",
+      "meta": {}
+    },
+    {
+      "src": "c7",
+      "dst": "s2",
+      "type": "implements",
+      "meta": {}
+    },
+    {
+      "src": "m7",
+      "dst": "s2",
+      "type": "derives",
+      "meta": {}
+    },
+    {
+      "src": "c7",
+      "dst": "s3",
+      "type": "implements",
+      "meta": {}
+    },
+    {
+      "src": "m7",
+      "dst": "s3",
+      "type": "derives",
+      "meta": {}
+    },
+    {
+      "src": "c7",
+      "dst": "s4",
+      "type": "implements",
+      "meta": {}
+    },
+    {
+      "src": "m7",
+      "dst": "s4",
+      "type": "derives",
+      "meta": {}
+    }
+  ]
+}

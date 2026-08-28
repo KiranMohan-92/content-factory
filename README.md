@@ -276,3 +276,23 @@ content-factory dashboard --view full
 | `AGENTS.md` | Orchestration instructions for Claude |
 | `GEMINI.md` | Orchestration instructions for Gemini |
 | `agents/codex-brutal-critic-agent.md` | CODEX Brutal Critic — Phase 4.5 final gatekeeper |
+| `loops/` | Self-improvement: knowledge-architect production loop + bi-weekly knowledge-fitness heartbeat |
+
+---
+
+## Self-improvement loops (2026-08)
+
+The pipeline above produces articles. These loops make the *system* evolve without rewriting its own grader.
+
+| Loop | Cadence | Job |
+|---|---|---|
+| `loops/knowledge-architect/` | discovery 2×/week, production weekly, meta monthly | Produce dual-gated kits. Codex gate uses a **pinned violation set** (PROP-002a): attempt 1 names defects; attempts 2–3 only judge those. Pass = all resolved OR score ≥ 9.5. |
+| `loops/cf-eval-heartbeat/` | 1st and 15th | Mechanical explanation-graph eval (novelty, hard-to-vary, derivation, practicality) + ACE playbook + bounded proposals. Evaluator floors are frozen. |
+
+```bash
+python3 loops/cf-eval-heartbeat/evals/run_eval.py --out /tmp/cf-eval
+python3 -m pytest loops/cf-eval-heartbeat/tests -q
+loops/knowledge-architect/codex-gate.sh path/to/article.md path/to/topic-dir
+```
+
+See `loops/cf-eval-heartbeat/CHARTER.md` and `loops/knowledge-architect/QUALITY-BAR.md`.

@@ -46,3 +46,10 @@ temp/
 
 # Obsidian workspace (local state, not config)
 .obsidian/workspace.json
+
+# Loop runtime (keep charters/prompts/evals)
+loops/**/run.log
+loops/**/.lock.d/
+loops/**/.pytest_cache/
+loops/**/__pycache__/
+loops/**/runs/

@@ -19,6 +19,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **NEW**: Maximum 3 CODEX revision iterations before escalation
 - **KEPT**: All v2.1 features (external verification, agents, logging)
 - **KEPT**: Manual workflow option
+- **v2.2+ loops (2026-08)**: bi-weekly knowledge-fitness heartbeat (`loops/cf-eval-heartbeat/`) + Codex pin-protocol (`loops/knowledge-architect/codex-gate.sh`, PROP-002a). Do not edit `SYSTEM-FITNESS.md` or `QUALITY-BAR.md` from inside a loop.
+
+---
+
+## Self-improvement loops
+
+- Production loop: `loops/knowledge-architect/` — discovery / production / meta. Codex Gate 3 pins attempt-1 violations across later rounds.
+- Knowledge-fitness heartbeat: `loops/cf-eval-heartbeat/` — mechanical graph scores on novelty, hard-to-vary, derivation, practicality. Command: `/cf-eval-heartbeat`.
+- Fitness is runner-owned: `loops/fitness-check.sh`. The LLM does not grade its own run.
 
 ---
 

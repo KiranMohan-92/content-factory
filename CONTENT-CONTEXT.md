@@ -1134,3 +1134,162 @@ The 1.7-point gap revealed systematic blind spots in internal review. Key issues
 - Editor v2.1: 9.3/10 PUBLISH after one surgical cycle
 - Codex brutal critic (PROP-002a pin): attempt 1 score 8.7 FAIL (canonical list); attempt 2 score **9.5 PASS**
 
+
+---
+
+## Problem Defining — Conflict Into Test (September 2026)
+
+**Formats**: Article (~6,150 words), LinkedIn post (~2,700 chars), X thread (12 tweets), X post
+**Audience**: Knowledge workers/builders delegating to AI agents (smart non-specialist)
+**Score**: Editor 9.5/10; Critic (self-run, Codex skipped per user) 9.5/10 after 1 revision iteration
+
+### Concepts Explained
+
+| Concept | Level of Detail | Status |
+|---------|-----------------|--------|
+| Problem defining = "a conflict between ideas turned into a test that real solutions pass and false ones fail" | Full — core thesis, swap test table | ✓ Explained (NEW) |
+| Three failure modes of definitions: wrong place (symptom), too loose (gaming/Goodhart), too tight (excludes real solutions) | Full | ✓ Explained (NEW) |
+| Two sides of a conflict → change the world OR change the expectation | Full (elevator parable, bridge caveat) | ✓ Explained (NEW) |
+| Felt vs generated error / credit assignment (symptom vs source) | Full | ✓ Explained (NEW) |
+| Problems inevitable / problems soluble; Principle of Optimism; "beginning of infinity"; deeper explanations create more problems | Full (upgrades previous Partial) | ✓ Explained |
+| Verifier's rule / generation–verification asymmetry | Applied | Referenced ✓ |
+| Series map: finding → defining → articulating → solving | Full | ✓ Explained (NEW) |
+| Hard-to-vary, cost of criticism, articulation-as-compression | One-line reminders | Referenced ✓ |
+
+### Examples Used
+- CoastRunners (OpenAI 2016) — lagoon; "smarter agent finds a better lagoon"
+- Einstein "55 minutes" (apocryphal, Quote Investigator) vs Einstein & Infeld 1938 (genuine)
+- Mutilated checkerboard (conflict located in colour counts)
+- Wilbur Wright 1901 control vs Langley 53 hp; Lilienthal 1896
+- Constructor theory tasks; perpetual motion rejected by invariants
+- AML: Wolfsberg 2024 re-define effectiveness; Europol 2.2%/1.1%; McKinsey "up to 90%" (upper bound)
+- Elevator/mirrors (parable, labelled)
+- MacCready Gossamer Condor (quote flagged unsourced)
+- Worked: mule-network backtest test; coding-agent checkout spec (hypothetical); "no time to read"; weekly sync
+
+### Counterarguments Addressed
+1. Wicked problems have no test → no *final* test; provisional/comparative tests; definition never finishes = "never run out"
+2. Build first / premature definition → building finds the test; over-definition = too-tight failure; Kremer had a fixed test
+3. AI will define problems → AGI-as-person (Deutsch); your conflicts are your ideas; judging definitions is defining
+4. "Conflict = gap relabeled" → gap has one movable side, conflict two; explains wrong definitions
+
+### Practical Utility
+- 5-min start (3 lines: expected/but; solved-means; fake fix)
+- Friction log; solution-shadow scan; borrow others' conflicts
+- 9-field Problem Definition Canvas mapped to clauses
+- Agent protocol (test before request; send conflict; agent red-teams test; independent verifier; redefinition log)
+- 7-day plan; self-check signs; traps
+
+### Hygiene Learnings
+- Do not repeat prior piece's claim that problem-finding "predicted success far better than technical skill" (unverified)
+- Wei's post now titled "verifier's rule"
+- Length ran long (6k) — offer trimmed cut for Medium
+
+---
+
+## Every Handoff Is a Definition — Swarm Problem Defining (September 2026)
+
+**Formats**: Article (~7,800 words, builder's manual), LinkedIn (~2,600 chars), X thread (12) + X post
+**Audience**: Engineers/architects building multi-agent systems and swarms
+**Score**: Editor 9.5; Critic (self-run) 9.5 after 1 iteration
+**Companion**: problem-defining (core explanation referenced, not re-taught). Problem-defining article revised same day with HF incident paragraph + forward link.
+**Sourcing rule**: No Wikipedia (user rule, Sept 2026)
+
+### Concepts Explained
+| Concept | Level | Status |
+|---|---|---|
+| Every handoff is a problem definition; conflict must survive every handoff as a test + return path | Full | ✓ NEW |
+| Law 1 Reach: whatever an optimizer can reach becomes part of what it optimizes (incl. beliefs about scorer) | Full | ✓ NEW |
+| Law 2 Composition: unchecked parts of conflict get traded away; composition argument; join tests; composition gap metric | Full | ✓ NEW |
+| Law 3 Impossibility: if no real solution can pass, every pass is false; too tight → too loose under pressure | Full | ✓ NEW |
+| Law 4 Return path: swarm can only correct definitions it can criticize; exit codes CANNOT/TEST_WRONG/NEED_INFO | Full | ✓ NEW |
+| Corollaries: channels (Conway), fidelity decay pᵈ, redundancy needs independence (Byzantine) | Full | ✓ NEW |
+| When to swarm (reconciles Cognition vs Anthropic) | Full | ✓ NEW |
+| Recursive self-improvement through the four laws | Full | ✓ NEW |
+
+### Examples Used
+OpenAI–HF incident (OpenAI + METR, separated); METR 2025 reward hacking (stub evaluator, timer, call stack; 30.4%); Anthropic sys.exit(0) + inoculation prompting; Mars Climate Orbiter; Holmström–Milgrom 1991; Cognition Flappy Bird; Anthropic multi-agent research (90.2%, ~15× tokens); MAST (v3 figures); Byzantine Generals; p53/apoptosis (analogy); Kilobots; Conway; AlphaEvolve (0.7%, 1%); OpenAI research intern; TIME/Fortune reported RSI quotes; Princeton/MIT TR skepticism. Worked: research swarm, coding swarm, AML alert-triage swarm, eval swarm (HF redesign).
+
+### Counterarguments
+Capability will fix it; emergence vs specs (Kilobots); don't build multi-agents; swarms define own problems.
+
+### Practical Utility
+5-min start; 14-field Swarm Definition Canvas; YAML handoff contract; 10-item pre-launch checklist; runtime metrics table; RSI rules; failure signatures; 14-day plan; falsifiers section.
+- **Revision (same day)**: added "Six questions most swarm builders don't ask" — definition injection (Willison lethal trifecta across a swarm), monitor-as-target (OpenAI CoT 2025), return-path capacity (exception backlog ≈ alert backlog), accountability (EU AI Act Art. 14, SR 11-7 effective challenge), cross-organization swarms (agent KYC analogy), definition decay over time. +4 checklist items, +exception-backlog metric.
+
+---
+
+## Building With Agent Teams (October 2026)
+
+**Topic**: How to build something real with a team of AI agents (how-to, from Warsaw Downtown)
+**Location**: /outputs/building-with-agent-teams/final/ (article.md + self-contained article.html + assets/)
+**Process note**: written by hand following the pipeline's phases (brief, research, analysis, draft, editor pass, validator); the agent pipeline was not run, per Kiran.
+
+### Concepts Explained
+- **Four overlapping risks with agents**: continuity (fresh agents don't inherit project history), knowing what done means (done = the checks given), judging their own work, seeing parallel work. Practices address these risks; they overlap, and each is tied to the recorded failure that shaped it, not to a single cause (corrected after Codex content review).
+- **Fail closed**: "didn't run" must be represented differently from "ran, found nothing"; a missing required check is an ERROR.
+- **A logged pattern is advice; a pattern in the gate is a rule** (the exit-status mistake repeated three times in four days despite being logged).
+- **Lane contracts**: may change / must not touch / reserved shared slots / proof to bring back; integrated review after merges.
+- **Measure what you mean**: every metric answers one question; write the one it can't answer.
+- **Proof strips**: screenshots at key moments as part of the finish line for visual work.
+
+### Examples Used
+- Warsaw failure log: black frame at 60 fps; crashed reviewer counted as a pass; 23 defects during the Codex outage; seven lanes breaking each other without merge conflicts; lag-compensation 91.3% → 99.2%; rain tuned by coverage; collision test 0.5%/1.3% reported vs 26%/18% true; Palace column grooves; animation proof strips.
+- Dashboard numbers with scopes (9 days of main-line commits; 613 sessions across the project; 1,584 in one recorded run).
+
+### Counterarguments Addressed
+- "Nothing new, just good engineering" (which practices become load-bearing is the new part)
+- "Models will improve, so scaffolding is temporary" (independence and measuring the real thing don't depend on intelligence)
+- "613 sessions is brute force; cost?" (not measured; won't guess)
+- "n = 1" (transfer is a hypothesis; kill test given)
+
+### Reference, don't repeat
+- Links back to articulation-as-compression: the rules file is the project compressed for a reader with no memory.
+
+---
+
+## Agentic Payments / Financial Crime Prevention — July 2026 — ⚠️ NOT PUBLISHED (CODEX-BLOCKED at 8.9, editor 9.4)
+
+**Status**: Full draft exists at content-factory/outputs/agentic-economy-financial-crime-prevention/drafts/article.md. Blocked pending PROP-002 human decision. Concepts below are CLAIMED by that draft — future pieces should reference or await its resolution, not re-explain.
+
+### Concepts in the blocked draft
+| Concept | Level of Detail | Status |
+|---------|-----------------|--------|
+| Identity as proxy for authorization (breaks for non-human actors) | Full — central mechanism | Claimed by blocked draft |
+| Three-class agent-fraud taxonomy (deceived authorizer / unauthorized action / mandate gap) | Full — original contribution | Claimed by blocked draft |
+| "Mandate gap" (in-scope compromise: authorized-but-manipulated) | Full — named category + two-question decision tree | Claimed by blocked draft |
+| OAuth/IAM authorization-over-identity parallel (incl. scope-sprawl failure modes) | Full | Claimed by blocked draft |
+| Prevention vs detection vs governance three-way split for agent controls | Full | Claimed by blocked draft |
+| Authorization register / throughput ceiling / grant-review practical toolkit | Full — operational template | Claimed by blocked draft |
+
+### Examples used
+- Arup $25.6M deepfake (Fortune/CNN May 2024) — as Class 1 boundary case
+- Coinbase Agentic Wallets (Feb 11, 2026), ERC-8004 — as design-direction evidence
+- Three constructed red-team scenarios (procurement agent: new payee / vendor-detail change / scope expansion) — labeled illustrative
+
+### Verification note (important for future runs)
+July 2026 re-check CONFIRMED most claims the Feb 2026 external verification had rejected (OpenClaw, ERC-8004, RAND RRA4220-1, Stripe 1B TPS, Coinbase Agentic Wallets, ACAMS 75%). "$35M Hong Kong deepfake" remains WRONG — use $25.6M Arup. Moltbook counts: range only. Sardine.ai 19.3%/90%: vendor-sourced, no primary study.
+
+---
+
+---
+
+## The Verification Gap — November 2026 — ⚠️ NOT PUBLISHED (CODEX-BLOCKED at 8.4, 14/18 canonical resolved; editor 9.3 on the pre-rewrite draft)
+
+Draft: `content-factory/outputs/verification-gap-cant-check-what-you-didnt-build/drafts/article.md` ("Before You Delegate, Know What You'll Check It Against", ~3,900 words). Pre-rewrite draft: `drafts/article.v-editor-9.3.md`.
+
+### Concepts in the blocked draft (don't re-explain from scratch in sibling pieces; link or build on them)
+- **External vs internal verification standards**: tests, reconciliations, rules and second sources versus your own expectations of what a correct answer looks like. The "checking is cheaper than doing" asymmetry (agent-as-contractor piece) holds where external standards exist. This piece is about where they don't.
+- **Bounded hypothesis**: practice may keep internal standards current, and delegation removes that practice by default. Explicitly labeled an inference from the generation effect (Bertsch 2007 meta-analysis, d≈0.40, a *memory* finding), not established.
+- **Four task dimensions** replacing a bounded/open-ended binary: external checkability, feedback quality, input stability, consequence/reversibility. **Three error kinds**: factual, violated constraint, disagreement under uncertainty.
+- **Rivals stated by their predictions**: calibration (no within-person gap), stakes/incentives (affect reliance, so hold effort constant), exposure learning (predicts *better* detection on delegated tasks), lemons (complementary: treats assessment ability as given).
+- **Falsification design**: randomized within-person delegate-vs-retain task pairs, independently matched AI reliability, planted-error detection as the outcome, high-checkability control, recovery after practice, pre-set minimum effect.
+
+### Examples used
+- Logg/Minson/Moore 2019 (national-security experts discount algorithmic advice) vs Parasuraman & Manzey 2010 (complacency). Framed as *different variables* (advice weighting vs monitoring), not a contradiction.
+- Casner et al. 2014: 16 airline pilots. Stick-and-rudder skills retained, cognitive skills (position tracking, diagnosis) degraded, linked to engagement.
+- Worked-example table: weekly status update / 12-interview synthesis / quarterly segment choice.
+
+### Verification note (important for future runs)
+- **Ma et al. 2026 (arXiv:2610.14660), primary-source verified 2026-11-15**: in-person think-aloud, n=20 at one tech company (data scientists, designers, PMs, SWEs), 30-min attrition-model task with Copilot agent mode. Hands-on ↔ understanding ρ=+0.73. Hands-on ↔ completeness ρ=−0.59. Trust ↔ confidence ρ=+0.68. Trust not significantly correlated with graded validity/completeness. Expertise→validity weak (59% vs 50%). The authors call the findings "hypothesis-generating." **research.md and analysis.md describe it wrongly ("take-home", "data-science professionals"). Don't reuse those descriptions.**
+- Sibling backlog items (cognitive-atrophy, premature-surrender, effort-relocation) all lean on this mechanism. They should cite it as a hypothesis and reuse the falsification design, not restate the necessity claim the critic rejected.

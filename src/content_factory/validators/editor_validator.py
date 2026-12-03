@@ -89,6 +89,8 @@ class EditorValidator(Validator):
                     rf'{alias}[^:\d]*[:\|]\s*(\d+(?:\.\d+)?)\s*/?\s*10',
                     rf'{alias}[^:\d]*[:\|]\s*\*?\*?(\d+(?:\.\d+)?)/10\*?\*?',
                     rf'\|\s*{alias}[^|]*\|\s*(\d+(?:\.\d+)?)\s*/?\s*10',
+                    # Table with a weight column and bare scores: "| Clarity | 15% | 9.0 | 1.350 |"
+                    rf'\|\s*\*{{0,2}}{alias}[^|\n]*\|\s*\d+(?:\.\d+)?\s*%\s*\|\s*\*{{0,2}}(\d+(?:\.\d+)?)',
                 ]
 
                 for pattern in patterns:
@@ -116,6 +118,17 @@ class EditorValidator(Validator):
             if match:
                 return float(match.group(1))
 
+        # Total row of a score table without "/10": "| **Total** | | | **9.3** |"
+        row = re.search(
+            r'^\|\s*\*{0,2}(?:weighted\s+)?(?:total|overall)\b[^|\n]*\|(.*)$',
+            content, re.IGNORECASE | re.MULTILINE,
+        )
+        if row:
+            cells = re.sub(r'/\s*10\b', '', row.group(1))
+            numbers = [float(n) for n in re.findall(r'\d+(?:\.\d+)?', cells) if float(n) <= 10]
+            if numbers:
+                return numbers[-1]
+
         return None
 
     def _calculate_weighted_score(self, scores: Dict[str, float]) -> Optional[float]:
@@ -134,15 +147,15 @@ class EditorValidator(Validator):
         if total_weight < 0.5:  # Less than half of weights found
             return None
 
-        return round(weighted_sum / total_weight * (1 / total_weight), 2)
+        return round(weighted_sum / total_weight, 2)
 
     def _extract_decision(self, content: str) -> Optional[str]:
         """Extract the editorial decision."""
         decision_patterns = [
-            (r'decision[:\s]+\*?\*?(publish|approved?|accept)', "PUBLISH"),
-            (r'decision[:\s]+\*?\*?(major revision|revision needed)', "MAJOR_REVISION"),
-            (r'decision[:\s]+\*?\*?(return to writer|rewrite)', "RETURN_TO_WRITER"),
-            (r'decision[:\s]+\*?\*?(reject|rejected)', "REJECT"),
+            (r'(?:decision|verdict)[:\s]+\*?\*?(publish|approved?|accept)', "PUBLISH"),
+            (r'(?:decision|verdict)[:\s]+\*?\*?(major revision|revision needed)', "MAJOR_REVISION"),
+            (r'(?:decision|verdict)[:\s]+\*?\*?(return to writer|rewrite)', "RETURN_TO_WRITER"),
+            (r'(?:decision|verdict)[:\s]+\*?\*?(reject|rejected)', "REJECT"),
             (r'✅\s*(?:publish|approved)', "PUBLISH"),
             (r'⚠️\s*(?:revision|major)', "MAJOR_REVISION"),
             (r'❌\s*(?:reject)', "REJECT"),

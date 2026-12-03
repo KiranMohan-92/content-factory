@@ -10,16 +10,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Core Principle**: Good explanations are hard-to-vary, mechanistic, and have reach. This system uses a sequential 5-agent workflow to identify, analyze, and communicate good explanations while systematically eliminating errors.
 
-**SYSTEM VERSION: 2.2** (CODEX Brutal Critic Integration)
-- **v2.0**: Automated orchestrator, hard-to-vary agents, error handling
-- **v2.1**: External Review pre-pass - addresses 2.9-point internal/external scoring gap
-- **v2.2**: **NEW CODEX Brutal Critic agent** - uses OpenAI `codex` CLI for final quality gate
-- **NEW**: 9.5/10 minimum score (raised from 9.3)
-- **NEW**: Dual-gate quality control (Editor 9.3 → CODEX 9.5)
-- **NEW**: Maximum 3 CODEX revision iterations before escalation
-- **KEPT**: All v2.1 features (external verification, agents, logging)
-- **KEPT**: Manual workflow option
-- **v2.2+ loops (2026-08)**: bi-weekly knowledge-fitness heartbeat (`loops/cf-eval-heartbeat/`) + Codex pin-protocol (`loops/knowledge-architect/codex-gate.sh`, PROP-002a). Do not edit `SYSTEM-FITNESS.md` or `QUALITY-BAR.md` from inside a loop.
+**SYSTEM VERSION: 2.3 (2026-11-29 Policy Override — Human Ownership Gate)**
+- **2026-11-29 Override (supersedes all `CODEX ≥ 9.5` veto rules below)**: The automated `CODEX ≥ 9.5` publish veto is **permanently abolished**. Editor ≥ 9.3/10 (all 7 dimensions ≥ 9.0) is the sole automated score gate; external Codex critique (`codex-feedback.md`) is optional and strictly advisory. Final publication requires Kiran's own read and editorial agreement.
+- **v2.0–v2.2 history**: Automated orchestrator, external verification pre-pass, bi-weekly knowledge-fitness heartbeat (`loops/cf-eval-heartbeat/`). Do not edit `SYSTEM-FITNESS.md` or `QUALITY-BAR.md` from inside a loop.
 
 ---
 
@@ -35,10 +28,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### Sequential Agent Workflow
 
-The system uses **5 specialized agents in strict sequence**. Each agent criticizes and improves upon previous work:
+The system uses **4 core agents in strict sequence**, followed by Kiran's human read & editorial ownership gate (the former 5th-stage automated `CODEX ≥ 9.5` publish veto was permanently abolished on 2026-11-29):
 
 ```
-Research → Analysis → Writing → Editing → CODEX Brutal Critic → Publication
+Research → Analysis → Writing → Editing (≥9.3, all dims ≥9.0) → Human Ownership Gate → Publication
 ```
 
 **Why Sequential?** Each phase depends on the previous phase's output. This enables cumulative error correction through specialized criticism - the core mechanism for quality.
@@ -47,13 +40,13 @@ Research → Analysis → Writing → Editing → CODEX Brutal Critic → Public
 
 ### Agent Responsibilities
 
-1. **Researcher Agent** (`/agents/researcher-agent.md`)
+1. **Researcher Agent** (`/agents/researcher-agent-v2.md`)
    - Maps landscape of competing explanations (5-7 major views)
    - Gathers evidence for/against each
    - Identifies gaps, contradictions, patterns
    - **Output**: `research.md` with fair representation of all views
 
-2. **Analyzer Agent** (`/agents/analyzer-agent.md`)
+2. **Analyzer Agent** (`/agents/analyzer-agent-v2.md`)
    - Applies 5 Deutsch tests to each explanation:
      - Hard-to-Vary Test
      - Mechanism Test
@@ -73,7 +66,7 @@ Research → Analysis → Writing → Editing → CODEX Brutal Critic → Public
    - **Output**: Format-specific draft files (`article.md`, `twitter-thread.md`, etc.)
 
 4. **Editor Agent** (`/agents/editor-agent-v2.md`)
-   - **PRELIMINARY QUALITY GATE**: Minimum score 9.3/10 to qualify for CODEX review
+   - **AUTOMATED QUALITY GATE**: Minimum score 9.3/10 (all 7 dimensions ≥ 9.0), re-computed in code by `loops/content-gate.sh`
    - **7-pass deep review** (see `/agents/scoring-rubric.md`):
      - Philosophical accuracy (+ checks for repetition via CONTENT-CONTEXT.md)
      - Factual accuracy
@@ -83,28 +76,14 @@ Research → Analysis → Writing → Editing → CODEX Brutal Critic → Public
      - Format & style (+ **tone check: rejects preachy content**)
      - **Practical utility (20% of score)** - specific examples, actionable steps, immediate applicability
    - **Ruthlessly critical**: Be harsh, not encouraging; enforce excellence, not "good enough"
-   - **Authority**: REJECT anything <9.3/10, demand multiple revisions, send back to Analysis if needed
+   - **Authority**: REJECT anything <9.3/10 (or any dimension <9.0), demand multiple revisions, send back to Analysis if needed
    - **WILL REJECT** if: score <9.3, preachy tone, insufficient counterarguments, vague advice, or unnecessary repetition
    - **Output**: `editor-feedback.md` with numerical scores
-   - **Forward**: Content scoring ≥9.3 proceeds to CODEX Brutal Critic
+   - **Forward**: Content passing Editor ≥9.3 moves to Kiran's human read & editorial ownership pass before publication
 
-5. **CODEX Brutal Critic Agent** (`/agents/codex-brutal-critic-agent.md`) - **NEW in v2.2**
-   - **FINAL QUALITY GATE**: Minimum score 9.5/10 for true world-class publication
-   - **Executes OpenAI `codex` CLI** in headless mode for external hostile review
-   - **7-dimension CODEX evaluation**:
-     - Argument Strength (20%): Survives hostile stress-testing
-     - Factual Precision (15%): Every claim verifiable, no overreach
-     - Logical Structure (15%): No gaps, valid inference chain
-     - Original Insight (10%): Says something genuinely new
-     - Prose Quality (10%): Precise, clear, elegant
-     - Counterargument Depth (15%): Genuine steelmanning
-     - Practical Value (15%): Reader can act immediately
-   - **Hostile cross-examination**: Claim stress-test, counterexample search, evidence forensics
-   - **Brutal standards**: Top 0.01% quality, finds issues Editor missed
-   - **Iteration loop**: Maximum 3 revision attempts to reach 9.5
-   - **Authority**: REJECT anything <9.5, no exceptions
-   - **Output**: `codex-feedback.md` with CODEX scores and specific fixes
-   - **Decision**: APPROVE (≥9.5) → Publication, REJECT (<9.5) → Revision loop
+5. **Optional Advisory Codex Critic** (`/agents/codex-brutal-critic-agent.md`) — **Advisory Only (Veto Abolished 2026-11-29)**
+   - Optional external hostile review (`codex-feedback.md`) when explicitly requested or when `CONTENT_GATE_ADVISORY_CODEX=1` is set
+   - Never blocks or vetoes publication; Kiran's own read and editorial agreement is the final publish gate
 
 ---
 
@@ -268,16 +247,7 @@ codex configure
 
 ### Implementation
 
-**For Orchestrator (run-content-factory.md)**:
-- Add external verification phase before Phase 5 (Publication)
-- All named entities must be verified against primary sources
-- All numerical claims must have non-paywalled sources OR use ranges
-- All absolute language must pass "rigorous defense OR soften" test
-
-**For Editor Agent (editor-agent-v2.md)**:
-- Add "External Verification" pass before 7-pass review
-- Flag any content that fails verification
-- Return to Writer with specific fixes
+External verification runs as Phase 3.5 (after Writing, before Editing) in `run-content-factory.md`; a failed check returns the draft to Writing with specific fixes.
 
 ### Lessons Documented in CONTENT-CONTEXT.md
 
@@ -325,9 +295,9 @@ The orchestrator will:
 3. Spawn Analyzer agent → analysis.md
 4. Check CONTENT-CONTEXT and ask about repetition
 5. Spawn Writer agent(s) → drafts for each format
-6. Spawn Editor agent → score and approve/reject
-7. If ≥9.3: Publish to /final/ and update context
-8. If <9.3: Auto-retry once, then ask for intervention
+6. Run external verification (names, numbers, absolute language, sources)
+7. Spawn Editor agent → ≥9.3 forwards to CODEX; <9.3 auto-retries Writing once, then asks for intervention
+8. Spawn CODEX Brutal Critic → ≥9.5 publishes to /final/ and updates context; <9.5 revises (max 3 rounds, then escalate)
 ```
 
 **Example**:

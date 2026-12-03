@@ -29,6 +29,7 @@ Maintains traceability from analysis to published text while optimizing for form
 - 3-5 specific, detailed examples (names, numbers, real scenarios)
 - 2-3 steelmanned counterarguments addressed substantially
 - Practical utility elements (5-min action, workflow, self-check)
+- A machine-readable practicality block under a single `## This week` heading (`ACE S-005` / `S-006`): `≥3` concrete, habit-shaped strategies sharing the winner's mechanism tokens, each bullet declaring explicit `**time_cost:**` (minutes/hours) and `**first_signal:**` (an outcome observable within two weeks)
 - Exploratory tone (not preachy)
 - NO vague advice (all steps specific and actionable in 24 hours)
 
@@ -39,13 +40,17 @@ Maintains traceability from analysis to published text while optimizing for form
 
 ## PROCESS (Hard-to-Vary - Sequential)
 
-### STEP 0: Check Repetition (MANDATORY FIRST STEP)
+### STEP 0: Check Repetition via Compiled Query (MANDATORY FIRST STEP)
 
-**CRITICAL**: This prevents unnecessary repetition across pieces.
+**CRITICAL**: This prevents unnecessary repetition across pieces without dumping the full ~21K-token `CONTENT-CONTEXT.md` into your working window.
 
 **Actions**:
-1. Read `/CONTENT-CONTEXT.md`
-2. Identify concepts this piece will use from Deutsch framework:
+1. Run the compiled top-k lookup CLI first:
+   ```bash
+   python scripts/query_context.py --topic "<slug>" --concepts "<comma-separated key concepts & examples>"
+   ```
+   Only open raw `/CONTENT-CONTEXT.md` on specific lines if a `[VERIFY]` or overlapping match needs full detail.
+2. Identify concepts this piece will use from Deutsch framework and prior pieces (`ACE S-004` containment novelty check — ensure the core conjecture is not merely a restatement with swapped examples):
    - Hard-to-vary explanations
    - Conjecture and criticism
    - Reach

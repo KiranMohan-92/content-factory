@@ -391,14 +391,21 @@ class ContentFactoryOrchestrator:
         return self.output_dir / filename
 
     def _get_agent_prompt(self, phase: Phase) -> str:
-        """Get the agent prompt for a phase."""
+        """Get the agent prompt for a phase, appending bucket-filtered ACE playbook bullets."""
+        from .playbook import format_playbook_injection
+
         agent_path = self.config.get_agent_path(phase.value.replace("_", "-") + "er")
 
         if agent_path.exists():
-            return agent_path.read_text()
+            prompt = agent_path.read_text(encoding="utf-8", errors="replace")
+        else:
+            # Fallback to constructing prompt
+            prompt = f"Execute {phase.value} phase for topic: {self.topic}"
 
-        # Fallback to constructing prompt
-        return f"Execute {phase.value} phase for topic: {self.topic}"
+        ace_block = format_playbook_injection(phase.value, base_dir=self.config.base_dir)
+        if ace_block:
+            prompt = f"{prompt.rstrip()}\n\n---\n\n{ace_block}"
+        return prompt
 
     def initialize(self, topic: str, brief: str, formats: List[OutputFormat]) -> bool:
         """Initialize a new pipeline run."""

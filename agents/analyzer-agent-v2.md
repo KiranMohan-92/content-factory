@@ -19,14 +19,18 @@ Identifies good explanations by applying five independent tests that correspond 
 
 **Produces**:
 - `/outputs/[topic]/analysis.md` containing:
-  - Systematic evaluation of each explanation (all 5 tests)
+  - Systematic evaluation of each explanation (all 5 tests, under explicit `### Explanation N` headings)
   - Ranking of explanations with reasons
   - Identification or creation of "good explanation"
+  - Explicit list of **winner mechanism tokens** that the Writer must reuse in practical strategies (`ACE S-006`)
   - Theoretical and practical implications
   - Handoff notes for Writer
+- `/outputs/[topic]/explanation_graph.json` matching `loops/cf-eval-heartbeat/GRAPH-SCHEMA.md` (`ACE S-003` / `S-009`):
+  - Must encode `problem`, `conjectures`, `substitutions` (`breaks` boolean), `causal_chain`, `falsifier`, and `winner_id`
+  - Winner conjecture must include `substitution_count > 0` and `strategy_count > 0` so HTV/derivation/novelty are mechanically queryable, not prose self-graded
 
 **Success Criterion**:
-Each explanation has been tested against all 5 criteria with documented evidence (not just opinions)
+Each explanation has been tested against all 5 criteria with documented evidence (not just opinions), and `explanation_graph.json` is valid and non-empty on the winner.
 
 ## THE FIVE TESTS (Core Framework)
 
